@@ -1,39 +1,42 @@
-# meminsight (xmeminsight) — Overview
+# Overview
 
-This wiki documents the current `develop` code in this workspace (git HEAD: `af598e3`).
+## Navigation
 
-## What it does
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
-`xmeminsight` collects:
+## What meminsight does
 
-- System memory summary fields from `/proc/meminfo`
-- Per-process memory statistics by parsing `/proc/<pid>/smaps`
-- Per-process CPU/page-fault stats by parsing `/proc/<pid>/stat`
+meminsight collects and reports:
 
-It writes a CSV report per iteration into an output directory.
+- System memory fields from /proc/meminfo
+- Per-process memory statistics from /proc/<pid>/smaps or /proc/<pid>/smaps_rollup
+- Per-process faults and CPU stats from /proc/<pid>/stat
+- Optional fragmentation information from /proc/pagetypeinfo (preferred) or /proc/buddyinfo
+- Optional DDR bandwidth data when platform files are available
+
+## Runtime modes
+
+- System-wide mode: scans processes directly from /proc
+- Config mode: focuses on a configured process whitelist
+- Test mode (TESTME build): runs against fixture files
 
 ## Key inputs
 
-- `/proc/meminfo`
-- `/proc/<pid>/smaps`
-- `/proc/<pid>/stat`
-- `/version.txt` (firmware image name; fallback used if missing)
-- A network interface (default `eth0`) to fetch the device MAC address
+- /proc/meminfo
+- /proc/<pid>/smaps and /proc/<pid>/smaps_rollup
+- /proc/<pid>/stat
+- /proc/pagetypeinfo and /proc/buddyinfo (when --frag is used)
+- /version.txt and /etc/device.properties for report metadata
 
 ## Key outputs
 
-- CSV files named like:
+- CSV reports (default)
+- JSON reports when built with cJSON support and run with --fmt json
+- Upload/state marker files under /tmp when upload flags are enabled
 
-  `<output_dir>/<MAC>_<TIMESTAMP>_iter<iteration>_meminsight.csv`
+See [Output Format](Output-Format) for detailed structures and naming.
 
-- The CSV contains:
-  - A small metadata header (firmware name, MAC, timestamp, report version)
-  - A meminfo section (selected fields)
-  - A process table section
+## Primary implementation files
 
-## Where to look in the code
-
-- CLI and default behavior: `src/memstatus.c` (`main()`, `printHelpAndUsage()`)
-- Config parsing: `src/memstatus.c` (`parseConfig()`)
-- Report writing: `src/memstatus.c` (`collectSystemMemoryStats()`, `saveMeminfo()`, `writeProcessInfo()`)
-- Defaults/macros: `src/memstatus.h`
+- src/meminsight.c
+- src/meminsight.h

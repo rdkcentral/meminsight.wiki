@@ -1,23 +1,26 @@
 # Getting Started
 
+## Navigation
+
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+
 ## Build
 
-The repository uses Autotools.
+From the meminsight repository root:
 
 ```bash
-# from the meminsight/ directory
 autoreconf -fiv
 ./configure
 make
 ```
 
-A helper script exists:
+Alternative wrapper script:
 
 ```bash
 sh cov_build.sh
 ```
 
-To clean build artifacts:
+Clean artifacts:
 
 ```bash
 sh cov_build.sh --clean
@@ -25,30 +28,34 @@ sh cov_build.sh --clean
 
 ## Run (system-wide)
 
-The default run (no flags) is intended as a long-running capture:
-
-- Interval: 900 seconds (15 minutes)
-- Iterations: runs indefinitely (prints "indefinitely?: yes")
-- Output directory: `/tmp/meminsight`
-
-Example:
+Default run with no flags starts a long capture profile (15-minute interval).
 
 ```bash
-./xmeminsight
+./meminsight
 ```
 
-To run a finite capture, specify `--iterations` and/or `--interval`.
+Finite run example:
 
 ```bash
-./xmeminsight --iterations 3 --interval 5
+./meminsight --iterations 3 --interval 5
 ```
 
-## Run (config/whitelist mode)
-
-Provide a `.conf` file with a process whitelist.
+Custom output directory example:
 
 ```bash
-./xmeminsight --config my.conf
+./meminsight --output /tmp/meminsight --iterations 3
 ```
 
-See the configuration page for details.
+## Run (config mode)
+
+```bash
+./meminsight --config my.conf
+```
+
+See [Configuration](Configuration) for config syntax and precedence rules.
+
+## Optional modes
+
+- JSON output (build with cJSON support): `./meminsight --fmt json --json-pretty`
+- Fragmentation capture: `./meminsight --frag`
+- Upload signaling: `./meminsight --upload-enable --upload-interval 3600`

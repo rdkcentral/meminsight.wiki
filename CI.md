@@ -1,23 +1,30 @@
 # CI
 
-This repo includes a GitHub Actions workflow that builds the component in a container.
+## Navigation
 
-Workflow file:
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+
+This repository includes a GitHub Actions pipeline for native build and leak tooling checks.
+
+## Workflow
 
 - `.github/workflows/native_full_build.yml`
 
-## Triggers
+## Trigger conditions
 
 - Pull requests targeting `develop`
-- Changes to C/C++ headers/sources and shell scripts (per workflow `paths` filter)
+- Changes to source/header/shell/build workflow files matched by the workflow path filter
 
-## What it does
+## Current CI steps
 
-- Installs Autotools dependencies
-- Runs `sh cov_build.sh --clean`
-- Runs `sh cov_build.sh`
-- Verifies that the `xmeminsight` binary exists
+1. Install Autotools dependencies
+2. Run `sh cov_build.sh --clean`
+3. Build with cJSON and test flags: `sh cov_build.sh --enable-cjson --test`
+4. Verify `./meminsight` binary
+5. Build memleakutil via `scripts/build_memleak.sh`
+6. Run leak detection via `scripts/detect_leak.sh`
 
-## Tests
+## Notes
 
-The workflow contains a commented section for running tests, but no test step is enabled in the current workflow file.
+- The workflow currently focuses on build and leak detection path validation.
+- Unit tests can be added/expanded as a separate CI step using `sh test/run_ut.sh`.

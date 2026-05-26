@@ -1,36 +1,63 @@
-# Development & Test
+# Development and Test
 
-## Debug/logging macros
+## Navigation
 
-Most informational/debug printing is controlled by compile-time macros in `src/memstatus.h`:
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
-- `PRINT_INFO`, `PRINT_DBG_*` are currently compiled out unless those `#if` blocks are changed.
+## Debug and logging controls
 
-## TESTME build (test mode)
+Compile-time logging macros are defined in src/meminsight.h.
 
-The CLI help mentions `-t/--test`, but this option is only *parsed* when compiled with `-DTESTME`.
+## Build for development
 
-Build a TESTME binary:
+```bash
+autoreconf -fiv
+./configure
+make
+```
+
+Wrapper flow:
+
+```bash
+sh cov_build.sh --clean
+sh cov_build.sh
+```
+
+## TESTME mode
+
+The `-t/--test` option is available in TESTME builds.
+
+Recommended path:
+
+```bash
+sh cov_build.sh --test
+```
+
+Direct example:
 
 ```bash
 make clean
 make CFLAGS="-DTESTME"
 ```
 
-Then run with sample files:
+## Test fixtures
+
+Fixtures are stored under the `test/` directory (numbered scenario folders), including:
+
+- meminfo samples
+- smaps samples
+- buddyinfo samples
+- pagetypeinfo samples
+
+Run repository tests with:
 
 ```bash
-./xmeminsight --test tst/meminsight_testSmap.txt tst/meminsight_testMeminfo.txt
+sh test/run_ut.sh
 ```
 
-## Test fixtures in this repo
+## Leak detection scripts
 
-The `tst/` directory contains sample inputs used for test mode:
+- `scripts/build_memleak.sh`
+- `scripts/detect_leak.sh`
 
-- `tst/meminsight_testSmap.txt`
-- `tst/meminsight_testSmap2.txt`
-- `tst/meminsight_testSmapNoSwap.txt`
-- `tst/meminsight_testMeminfo.txt`
-- `tst/meminsight_testMeminfo2.txt`
-
-The test-mode code also contains a linked-list ordering self-test (`testList()`), compiled under `-DTESTME`.
+See `scripts/README.md` for setup and troubleshooting details.

@@ -1,39 +1,37 @@
-# Configuration (.conf)
+# Configuration
+
+## Navigation
+
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
 ## File requirements
 
-- The config file must end with `.conf`.
-- Format is simple `key=value` per line.
+- File extension must be `.conf`
+- Format is `key=value` (one setting per line)
 
-## Supported keys (from parseConfig)
+## Supported keys
 
-- `process_whitelist`
-  - Comma-separated list of process names and/or numeric PIDs.
-  - Example: `process_whitelist=myapp,systemd,1234`
-- `output_dir`
-  - Output directory for CSV files.
-- `iterations`
-  - Number of iterations.
-- `interval`
-  - Interval in seconds.
-- `log_level`
-  - Stored in config struct; current code’s logging output is primarily controlled by compile-time debug macros.
+- `process_whitelist`: comma-separated process names and/or numeric PIDs
+- `output_dir`: report output directory
+- `iterations`: iteration count
+- `interval`: interval in seconds
+- `log_level`: parsed and stored; runtime verbose output is mainly compile-time macro controlled
 
 ## Example
 
 ```ini
 process_whitelist=myapp,systemd,1234
-output_dir=/tmp/meminsight
+output_dir=/opt/meminsight
 iterations=10
 interval=60
 log_level=INFO
 ```
 
-## How whitelist entries are resolved
+## Whitelist resolution
 
-- If the entry is numeric, it is treated as a PID.
-- Otherwise, the code scans `/proc/<pid>/comm` looking for an exact name match.
+- Numeric entry: treated as PID
+- Non-numeric entry: matched against process names in /proc
 
-## CLI overrides
+## Override rules
 
-In config mode, CLI arguments can override `output_dir`, `iterations`, and `interval`.
+In config mode, command-line values for output directory, iterations, and interval override values in the config file.
