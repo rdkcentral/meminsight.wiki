@@ -2,7 +2,7 @@
 
 ## Navigation
 
-[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [Docker](Docker) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
 This repository includes a GitHub Actions pipeline for native build and leak tooling checks.
 

@@ -2,13 +2,14 @@
 
 ## Navigation
 
-[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [Docker](Docker) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
 ## What meminsight does
 
 meminsight collects and reports:
 
 - System memory fields from /proc/meminfo
+- System CPU raw counters from /proc/stat (aggregate cpu line)
 - Per-process memory statistics from /proc/<pid>/smaps or /proc/<pid>/smaps_rollup
 - Per-process faults and CPU stats from /proc/<pid>/stat
 - Optional fragmentation information from /proc/pagetypeinfo (preferred) or /proc/buddyinfo
@@ -23,9 +24,11 @@ meminsight collects and reports:
 ## Key inputs
 
 - /proc/meminfo
+- /proc/stat
 - /proc/<pid>/smaps and /proc/<pid>/smaps_rollup
 - /proc/<pid>/stat
 - /proc/pagetypeinfo and /proc/buddyinfo (when --frag is used)
+- /sys/class/aml_ddr/mode and /sys/class/aml_ddr/bandwidth (when available)
 - /version.txt and /etc/device.properties for report metadata
 
 ## Key outputs

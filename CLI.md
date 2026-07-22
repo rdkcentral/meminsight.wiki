@@ -2,7 +2,7 @@
 
 ## Navigation
 
-[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [Docker](Docker) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
 The authoritative reference is the binary help output:
 
@@ -26,6 +26,12 @@ The authoritative reference is the binary help output:
 - `--upload-interval <seconds>`: upload cadence (requires --upload-enable)
 - `--frag`: enable fragmentation collection
 
+## Automatic collectors (no dedicated flag)
+
+- CPUStat collection is attempted each iteration from `/proc/stat`.
+- Bandwidth collection is attempted when platform DDR bandwidth files are available.
+- If either source is unavailable or unparsable, that section is omitted while the report continues.
+
 ## JSON options (ENABLE_CJSON build)
 
 - `--fmt <csv|json>`
@@ -33,7 +39,7 @@ The authoritative reference is the binary help output:
 
 ## Test mode (TESTME build)
 
-- `-t`, `--test <smapsFile> <meminfoFile> [buddyinfoFile] [pagetypeinfoFile]`
+- `-t`, `--test <smapsFile> <meminfoFile> [buddyinfoFile] [pagetypeinfoFile] [statFile] [bandwidthFile]`
 
 ## Precedence
 

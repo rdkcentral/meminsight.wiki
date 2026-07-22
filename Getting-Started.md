@@ -2,7 +2,7 @@
 
 ## Navigation
 
-[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [Docker](Docker) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
 ## Build
 
@@ -59,3 +59,21 @@ See [Configuration](Configuration) for config syntax and precedence rules.
 - JSON output (build with cJSON support): `./meminsight --fmt json --json-pretty`
 - Fragmentation capture: `./meminsight --frag`
 - Upload signaling: `./meminsight --upload-enable --upload-interval 3600`
+
+## Verify CPUStat and Bandwidth in output
+
+Generate one quick sample:
+
+```bash
+./meminsight --iterations 1 --interval 0 --output /tmp/meminsight
+```
+
+Check section presence in CSV:
+
+```bash
+grep -n "^CPUStat:" /tmp/meminsight/*_meminsight.csv
+grep -n "^Bandwidth:" /tmp/meminsight/*_meminsight.csv
+```
+
+`CPUStat` is expected on Linux systems with readable `/proc/stat`.
+`Bandwidth` appears only on platforms exposing supported DDR bandwidth sysfs nodes.

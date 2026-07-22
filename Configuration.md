@@ -2,7 +2,7 @@
 
 ## Navigation
 
-[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [Docker](Docker) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
 
 ## File requirements
 
@@ -35,3 +35,8 @@ log_level=INFO
 ## Override rules
 
 In config mode, command-line values for output directory, iterations, and interval override values in the config file.
+
+## CPUStat and Bandwidth behavior
+
+- CPUStat collection is runtime automatic (from `/proc/stat`) and is not controlled by a `.conf` key.
+- Bandwidth collection is runtime automatic when supported platform sysfs sources are available; there is no `.conf` key to force-enable unsupported platforms.
