@@ -2,7 +2,7 @@
 
 ## Navigation
 
-[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [Docker](Docker) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Development and Test](Development-and-Test) | [CI](CI)
+[Home](Home) | [Overview](Overview) | [Getting Started](Getting-Started) | [Docker](Docker) | [CLI](CLI) | [Configuration](Configuration) | [Output Format](Output-Format) | [Upload and State](Upload-and-State) | [Development and Test](Development-and-Test) | [CI](CI)
 
 ## Debug and logging controls
 
@@ -21,6 +21,7 @@ Wrapper flow:
 ```bash
 sh cov_build.sh --clean
 sh cov_build.sh
+sh cov_build.sh --enable-cjson --enable-http-upload --test
 ```
 
 ## TESTME mode
@@ -44,10 +45,10 @@ make CFLAGS="-DTESTME"
 
 Fixtures are stored under the `test/` directory (numbered scenario folders), including:
 
-- meminfo samples
-- smaps samples
-- buddyinfo samples
-- pagetypeinfo samples
+- meminfo and smaps samples, including a negative duplicate-meminfo case
+- buddyinfo and pagetypeinfo samples, including variant layouts
+- CPU stat samples: `test/10-cpu-stat-sample/` (full aggregate line) and `test/11-cpu-stat-legacy-fields/` (short lines that must zero-fill missing counters)
+- bandwidth sample: `test/12-bandwidth-sample/`
 
 Run repository tests with:
 
